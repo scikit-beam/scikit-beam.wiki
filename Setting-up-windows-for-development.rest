@@ -1,0 +1,152 @@
+We will be using the latest tagged release of all libraries unless we need the bleeding edge of something.
+
+THIS GUIDE IS NOT COMPLETE YET
+====
+
+Windows 7 Professional, 64-bit, Python setup guide (2014-07-03)
+----
+
+#. This is my file tree for development: ::
+
+    C:\\
+      ∟ dev\\
+        ∟ my_src\\
+          ∟ KitchenSink\\
+          ∟ NSLS2\\
+          ∟ userpackages\\
+          ∟ vistools\\
+          ∟ VisTrails\\
+        ∟ other_src\\
+          ∟ python\\
+            ∟ fabIO\\
+            ∟ pims\\
+            ∟ pyfai\\
+
+#. Download and install either:
+
+   #. `Canopy Express <https://www.enthought.com/store/>`_
+   #. `Anaconda <https://store.continuum.io/cshop/anaconda/>`_
+
+#. If you're using Canopy:
+
+   #. Install PyQt4 4.10.4 `from here <http://www.lfd.uci.edu/~gohlke/pythonlibs/>`_
+
+   #. Install scikit-images `from here <http://www.lfd.uci.edu/~gohlke/pythonlibs/>`_
+
+   #. Install VTK (VisTrails requirement)
+
+      #. Open up Canopy
+      #. Go to the 'Package Manager'
+      #. Search for 'VTK'
+      #. Install 'VTK 5.10.1-1
+
+#. If you're using Anaconda:
+
+   #. Install VTK
+
+      #. conda install vtk
+      #. then follow the on-screen instructions to install
+
+#. For 64-bit versions of Python 2.7, you will also need to install Visual Studio 2008.  Looks like you can get it for `free <http://www.microsoft.com/en-us/download/details.aspx?id=7873>`_.
+
+#. virtual environments are currently not working for me on windows and the error is very strange.  Whenever I try to install a package while in a virtual environment, I get an :code:`ImportError: DLL load failed: The specified module could not be found.`  Have a look at the "virtualenv setup" heading below if you want to try virtual environments. Otherwise, go on to the next step
+
+#. `Install the github app for windows <https://windows.github.com/>`_
+
+#. Open up the git shell
+
+   #. Open the start menu
+   #. type :code:`git shell`
+   #. press enter
+
+#. Navigate to :code:`c:\\dev\\other_src`
+
+#. Check this page `<https://github.com/NSLS-II/Internal/wiki/Library-Dependencies>`_ and git clone the things that have 'python setup.py install' listed after them
+
+#. (If you don't have a working virtual environment, skip this step) Activate your virtual environment by running the batch file you just created. This should open up a terminal with :code:`(py2kdev)` preceding the line
+
+#. Navigate to :code:`c:\dev\python\other_src`
+
+#. :code:`python setup.py install` the git repositories you just cloned
+
+   - make sure to switch to a specific branch if you need to
+
+#. Fork the following repositories in C:\\dev\\my_src
+
+   #. `NSLS2 <https://github.com/NSLS-II/NSLS2>`_
+   #. `VisTrails <https://github.com/NSLS-II/VisTrails>`_
+   #. `vistools <https://github.com/NSLS-II/vistools>`_
+   #. `userpackages <https://github.com/ericdill/userpackages>`_
+   #. `KitchenSink <https://github.com/NSLS-II/KitchenSink>`_
+
+#. Make sure you're in C:\\dev\\my_src and install these packages
+
+   #. pip install ./NSLS2
+   #. pip install ./VisTrails
+   #. pip install ./vistools
+
+#. Check and make sure you can run VisTrails from the command line
+
+   #. python C:\\dev\\my_src\\VisTrails\\vistrails\\run.py
+   #. If you used Anaconda, this should work just fine.
+
+#. Link the userpackages folder that VisTrails looks for to load external packages to the location of your userpackages git repository
+
+   #. Remove the userpackages directory from C:\\Users\\your_user_name\\.vistrails\\"
+
+      :code:`rmdir "C:\\Users\\edill\\.vistrails\\userpackages"`
+
+      - add the /S flag after :code:`rmdir` to remove files in the directory. By default there will be an __init__.py and an __init__.pyc file in that directory.  If you have done nothing in that folder previously, they are safe to remove.
+   #. Make a symbolic directory link to replace the userpackages directory that you just removed
+
+      :code:`mklink /j "C:\\Users\\edill\\.vistrails\\userpackages" "C:\\dev\\my_src\\userpackages"`
+
+To set up your environment to edit code with an IDE
+****
+
+#. Download and install PyCharm community edition (the free one) `here <http://www.jetbrains.com/pycharm/download/>`_
+
+#. Open PyCharm
+
+   #. Set up version control (git) 
+
+      #. Point to your git.exe location. I found mine at :code:`C:\Users\edill\AppData\Local\GitHub\PortableGit_[some_long_hash]\bin\git.exe`
+      #. Make sure that it works (click on 'Test')
+
+   #. Set up version control (github)
+
+      #. Set up your github access: Settings -> Version Control -> github
+      #. Change the AuthType to 'Token'
+      #. Click 'Create API Token'
+      #. Put in your username and password
+      #. If you're not asked to put in a two factor authentication code, `turn on two factor authentication on github <https://help.github.com/articles/about-two-factor-authentication>`_
+      #. Make sure that it works (click on 'Test')
+
+   #. Open the five projects you cloned into C:\\dev\\my_src (File -> Open)
+
+   #. Configure the python interpreter (Look for a pale yellow bar at the top of the editor window)
+
+   #. Open up Vistrails/vistrails/run.py in the editor window
+
+      #. Look for a pale yellow bar at the top of the window
+      #. If it shows 'Package requirement 'foo' is not satisfied, try to automatically install it with the 'Install requirement' link in the same pale yellow bar
+      #. Hopefully this installs everything.  'mysql-python' will probably not automatically install
+      #. If mysql-python does not install, download it from `here <http://www.lfd.uci.edu/~gohlke/pythonlibs/#mysql-python>`_ and run the installer.  
+
+virtualenv setup
+****
+
+
+#. Create a virtual environment wherever you want **(Suggestion -- put it in c:\\dev\\python\\venv\\)**
+
+   #. Decide on a virtual environment name (I'm using py2kdev)
+   #. Create the virtual environment 
+      - Open a command window
+      - cd c:\\dev\\python\\venv\\
+   #. virtualenv py2kdev --system-site-packages
+   #. Create a shortcut to the activate.bat (Mine is on the desktop)
+
+      - Create a new file on the desktop called :code:`activate-py2kdev.bat` (You'll probably have to remove the .txt file extension)
+      - Put this in the :code:`activate-py2kdev.bat` file::
+
+              cmd /K c:\\dev\\python\\venv\\py2kdev\\Scripts\\activate.bat
