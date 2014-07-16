@@ -1,0 +1,101 @@
+Setting up linux for NSLS-II development
+----
+
+Check your Linux distribution and release with :code:`lsb_release -a`: ::
+
+    edill@xf23id1-ws3:~/.ssh$ lsb_release -a
+    No LSB modules are available.
+    Distributor ID:	Debian
+    Description:	Debian GNU/Linux 7.5 (wheezy)
+    Release:	7.5
+    Codename:	wheezy
+
+Debian 7.5 "Wheezy"
+====
+
+#. Use anaconda to manage python libraries
+
+   #. `Download anaconda <http://continuum.io/downloads>`_
+
+      #. I downloaded Anaconda with version=2.0.1-Linux-x86_64
+
+   #. `Install anaconda <http://continuum.io/downloads>`_ into your home directory: ::
+
+        bash Anaconda-[version].sh
+
+   #. Check that your python version is running from ~/anaconda/bin/python ::
+
+        edill@xf23id1-ws3:~$ which python
+        /home/edill/anaconda/bin/
+
+   #. If which python does not return :code:`/home/username/anaconda/bin/`, do not go to the next step until it does!!
+
+#. If you're working at any of the computers at the beamlines, you'll need to export the http_proxy environmental variable which will allow you to use :code:`conda search`, :code:`conda install`, etc... ::
+
+    export http_proxy=http://proxy:8888
+    export https_proxy=http://proxy:8888
+
+#. Compare the library versions that anaconda installed with our library dependencies `located here <https://github.com/NSLS-II/Internal/wiki/Library-Dependencies>`_
+
+   #. :code:`conda remove` any packages whose versions do not match.
+
+   #. Download any packages that you need
+
+      #. Probably from `conda <http://repo.continuum.io/pkgs/free/linux-64/>`_ or `pypi <https://pypi.python.org/pypi?%3Aaction=index>`_
+      #. cd to your download directory
+
+         #. :code:`conda install [package-name]` or
+         #. :code:`pip install [package-name]`
+
+#. Set up development folder tree.  Suggestion: ::
+
+    ~/dev  
+      ∟ my_src/  
+        ∟ NSLS2  
+        ∟ vistools  
+      ∟ python_src/  
+        ∟ VisTrails  
+        ∟ matplotlib  
+        ∟ metadataStore  
+
+#. Get NSLS-II source code
+
+   #. Fastest way is to run `this script <https://github.com/NSLS-II/Internal/raw/master/scripts/nsls2_github.sh>`_ in the directory where you want the git repositories cloned
+   #. conda install the packages:
+
+      #. pip install ./vistools
+      #. pip install ./NSLS2
+
+#. Get VisTrails source code
+
+   #. :code:`cd ~/dev/my_src/`
+   #. :code:`git clone https://github.com/VisTrails/VisTrails.git`
+   #. Run VisTrails
+
+      #. :code:`python ~/dev/my_src/VisTrails/vistrails/run.py`
+      #. Look at the command line for any packages it's trying to install.
+      #. Manually install those packages from `conda <http://repo.continuum.io/pkgs/free/linux-64/>`_ or `pypi <https://pypi.python.org/pypi?%3Aaction=index>`_
+      #. Once VisTrails starts up with no errors, continue on to the next step
+
+#. Set up VisTrails to develop modules
+
+   #. make a git repository called 'userpackages'
+   #. git clone it into ~/dev/my_src/
+   #. delete or move ~/.vistrails/userpackages/ to ~/dev/my_src/userpackages/
+   #. go to the ~/.vistrails/ directory
+
+      #. :code:`cd ~/.vistrails/`
+
+   #. make a symbolic link between ~/.vistrails/userpackages/ and ~/dev/my_src/userpackages/
+
+      #. :code:`ln -s ~/dev/my_src/userpackages/ userpackages`
+
+#. Get the latest version of matplotlib
+
+   #. go to ~/dev/other_src/
+   #. :code:`git clone https://github.com/matplotlib/matplotlib.git`
+   #. :code:`pip uninstall matplotlib`
+   #. :code:`pip install ./matplotlib`
+   #. If the pip install fails, try :code:`sudo apt-get build-dep python-matplotlib` first and then run the pip install again
+
+#. If you want to play around with the data broker: [[Set up the Data Broker]]
