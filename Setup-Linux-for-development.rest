@@ -61,10 +61,12 @@ Debian 7.5 "Wheezy"
 #. Get NSLS-II source code
 
    #. Fastest way is to run `this script <https://github.com/NSLS-II/Internal/raw/master/scripts/nsls2_github.sh>`_ in the directory where you want the git repositories cloned
-   #. conda install the packages:
+   #. install the packages (:code:`vistools` and :code:`NSLS2`):
 
-      #. pip install ./vistools
-      #. pip install ./NSLS2
+      #. cd to the top-level directory of each package
+      #. :code:`python setup.py develop`
+
+   This will set up the installed version of the package to track the code as you edit it.  Using this :code:`nosetest` will automatically find the correct version of the code.  In a live interpreter you will need to call :code:`reload`.
 
 #. Get VisTrails source code
 
