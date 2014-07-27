@@ -25,3 +25,20 @@ To keep our solution as general as possible, we have implemented it within a fre
 ...
 
 For the following derivations we assume that the primary beam is perfectly aligned with respect to the center of rotation of the goniometer and that the different goniometer axes are homocentric. Furthermore the sample needs to be positioned in the center of rotation nof the goniometer. Deviations from these conditions will lead to inaccuracies in the measured scattering and diffraction angles and therefore introduce errors in the reciprocal space conversion described [herein]. For further discussion on high-accuracy measurement of diffraction angles the reader should refer to Fewster (1999) and references therein.
+
+...
+
+The coordinate system is defined as:
+
+**x**: beam direction
+
+**z**: up, pointing from floor to ceiling
+
+**y**: direction of **z** cross **x**. Looking along **x** with **z** pointing up, **y** is pointing left.  (See figure 2 in `this paper <http://journals.iucr.org/j/issues/2013/04/00/rg5038/rg5038.pdf>`_)
+
+...
+
+Has support for kappa geometries
+
+...
+
