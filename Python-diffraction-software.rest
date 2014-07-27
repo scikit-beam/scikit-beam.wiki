@@ -1,0 +1,23 @@
+Description
+====
+This page is meant to be a running notebook of open source software related to x-ray data analysis
+
+Python
+----
+`xrayutilities: a versatile tool for reciprocal space conversion of scattering data recorded with linear and area detectors <http://journals.iucr.org/j/issues/2013/04/00/rg5038/>`_ (Open access journal)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+More information about the source available at their `website <http://xrayutilities.sourceforge.net/>`_
+
+Install with:
+
+ - `source code <http://sourceforge.net/p/xrayutilities/code/ci/master/tree/>`_
+
+ - or :code:`pip install xrayutilities`
+
+Informational Excerpt:
+**********************
+
+A generally applicable algorithm for the conversion of experimental data recorded with point, linear and area detectors, and for any diffractometer with an arbitrary number and sequence of axes. For this purpose, we generalize the algorithms presented in several papers (Busing & Levy, 1967; Lohmeier & Vlieg, 1993; You, 1999; Bunk & Neilsen, 2004) to arbitrary goniometer geometries without approximations: we consider the fact that most one- and two-dimensional detectors are flat and hence the relation between channel number and scattering angle is nonlinear.  Furthermore we provide recipes to determine the necessary detector parameters from a set of simple scans around the primary beam. These scans also enable the user to determine the above-mentioned and several other misalignment parameters.
+
+To keep our solution as general as possible, we have implemented it within a freely available software package, *xrayutilities*. This generalized algorithm is also particularly useful for automatized tool chains as planned by several synchrotron facilities right now (Passarelle, 2013). In addition to the reciprocal space conversion described in this article, *xrayutilities* includes routines to read various data formats and methods to calculate experimental parameters from material properties. More information on those parts can be found on the *xrayutilities* website. This article focuses on the reciprocal space conversion part. After the introduction of the applied algorithms following the approach of You (1999), we show the extension for linear and area detectors and explain the use of our algorithms and how necessary parameters can be determined. We demonstrate the application of our approach for a few selected examples of both laboratory diffractometers and synchrotron beamlines. In an appendix we discuss one complete example, including the particular entries into the *xrayutilities* package required to define the diffractometer geometry, correctly initialize a two-dimensional detector setup, and convert a two-dimensional detector frame into reciprocal space.
