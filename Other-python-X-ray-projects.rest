@@ -24,3 +24,5 @@ Projects
 #. `PyWaveletPeakID <https://github.com/johnmgregoire/PyWaveletPeakID>`_: A wavelet transform algorithm for peak detection and application to powder x-ray diffraction data
 
 #. `PyMca <https://github.com/vasole/pymca>`_: Library (with GUI) for fluorescence fitting
+
+#. `bmattern/xray <https://github.com/bmattern/xray>`_: A collection of useful utilities for x-ray spectroscopists
