@@ -11,6 +11,7 @@ Projects
 
 #. `praxes <https://github.com/praxes>`_
 
+   #. `hexrd <https://github.com/praxes/hexrd>`_: 
    #. `elam_physical_reference <https://github.com/praxes/elam_physical_reference>`_: Atomic data compiled by Elam, Ravel and Sieber 
    #. `henke_physical_reference <https://github.com/praxes/henke_physical_reference>`_: Scattering Coefficients -- Low-Energy X-ray Interaction Coefficients: Photoabsorption, Scattering, and Reflection. E = 30-30,000 eV, Z = 1-92
 
