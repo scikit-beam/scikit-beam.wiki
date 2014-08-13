@@ -26,3 +26,9 @@ Projects
 #. `PyMca <https://github.com/vasole/pymca>`_: Library (with GUI) for fluorescence fitting
 
 #. `bmattern/xray <https://github.com/bmattern/xray>`_: A collection of useful utilities for x-ray spectroscopists
+
+#. `Mantis <http://www.2ndlookconsulting.com/products.html>`_: MANTiS is Multivariate ANalysis Tool for Spectromicroscopy. 
+
+   Spectromicroscopy combines spectral data with microscopy, where typical datasets consist of a stack of microscopic images taken across a range of energies. Manual analysis of these complex datasets can be extremely time consuming and unlikely to uncover all the hidden traits in the data.
+   With this in mind we have developed MANTIS, an open source tool developed in Python for spectromicroscopy data analysis. Our goal is to provide a data analysis tool which is comprehensive, yet intuitive and easy to use. MANTIS is designed to lead the user through the analysis using story boards that describe each step in detail so that both experienced users and beginners are able to analyze their own data independently.
+   The open source Python code for Mantis can be downloaded from `Mantis on Google Code <https://code.google.com/p/spectromicroscopy/>`_
