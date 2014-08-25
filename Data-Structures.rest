@@ -1,0 +1,13 @@
+Image Stacks
+----
+We are standardizing on iterables of 2D images.  Things where this is possible::
+
+   for im in input_data:
+       assert im.ndim == 2
+
+This means we take advantage of lazy loading where needed.  If a given function _must_ have a 3D ndarray, then ::
+
+   data = np.asarray(input_data)
+
+will do the right thing (most of the time).  Note that this approach doesn't play nice with generators (i.e., lazy loading)
+
