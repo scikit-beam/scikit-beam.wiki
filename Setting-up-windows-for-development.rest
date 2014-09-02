@@ -150,3 +150,16 @@ virtualenv setup
       - Put this in the :code:`activate-py2kdev.bat` file::
 
               cmd /K c:\\dev\\python\\venv\\py2kdev\\Scripts\\activate.bat
+
+Compile xraylib from source
+----
+ #. Install mingw
+
+   #. `go here <http://sourceforge.net/projects/mingw/files/>`_
+   #. Look at the top of the page for the text: "Looking for the latest version?"
+   #. Click on the link to the right of that text
+   #. mingw install options
+
+      #. mingw32-autotools
+      #. On the menu bar: Installation -> Apply Changes
+      #. Click apply
