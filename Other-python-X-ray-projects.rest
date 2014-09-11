@@ -37,6 +37,6 @@ Projects
 
    #. GPL
 
-#. `radialx` <https://github.com/jcstroud/radialx>`_
+#. `radialx <https://github.com/jcstroud/radialx>`_
 
    #. Hacked 8 term BSD
