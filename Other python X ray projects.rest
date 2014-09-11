@@ -39,4 +39,4 @@ Projects
 
 #. `radialx <https://github.com/jcstroud/radialx>`_
 
-   #. Hacked 8 term BSD
+   #. BSDish
