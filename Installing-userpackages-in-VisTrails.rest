@@ -7,7 +7,36 @@ Prerequisites
 
 #. :code:`git clone` VTTools from :code:`https://github.com/Nikea/VTTools` and install with :code:`python setup.py develop`.
 
-#. Enable existing packages in VisTrails to have a clean start
+#. Enable existing NSLS-II packages in VisTrails to have a clean start
 
-    #. Create virtual environment with all dependent libraries by running
-    #. 
+    * Create virtual environment with all dependent libraries by running ::
+
+        conda create -n vt_bare vttools -c tacaswell
+        source activate vt_bare
+
+    * Start VisTrails by running :code:`python VisTrails/vistrails/run.py`
+    
+    * In VisTrails main interface, go to :code:`Preferences-->Packages` and enable :code:`NSLS-II` packages
+
+#. Have a working user defined package, which includes all the functions that you want to integrate. Please make sure the docstring has all the input and output parameters in the correct format.
+
+    * e.g. Create a Python file :code:`tomo.py` that includes a few functions (load_data, phase_retrieval, gridrec, etc.).
+
+    * To check up legal parameter types, please find dictionary variable :code:`sig_map` in :code:`VTTools/vttools/wrap_lib.py`
+
+Steps
+====
+
+#. Go to :code:`VTTools/vttools/to_wrap`, put file :code:`tomo.py` under it.
+
+#. Go to :code:`VTTools/vtmods/import_lists/modules.yaml`, append your modules there. Each module will show up as a single draggable box in VisTrails.
+
+    * e.g. Create a new namespace "tomography", which will show up as a new group under group "NSLS-II". Add the following code in :code:`modules.yaml`. :: 
+        
+        # TOMOGRAPHY
+        - func_name: load_data
+          module_path: vttools.to_wrap.tomo
+          namespace: tomography
+        - func_name: save_data
+          module_path: vttools.to_wrap.tomo
+          namespace: tomography
