@@ -1,0 +1,13 @@
+Author: Wei Xu
+
+Prerequisites
+====
+
+#. Have a working VisTrails installed
+
+#. :code:`git clone` VTTools from :code:`https://github.com/Nikea/VTTools` and install with :code:`python setup.py develop`.
+
+#. Enable existing packages in VisTrails to have a clean start
+
+    #. Create virtual environment with all dependent libraries by running
+    #. 
