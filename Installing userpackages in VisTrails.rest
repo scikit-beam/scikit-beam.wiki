@@ -2,17 +2,25 @@ Author: Wei Xu
 
 Prerequisites
 ====
-#. Have a working VisTrails installed.
+#. Have a working VisTrails installed
 
-#. :code:`git clone` VTTools from :code:`https://github.com/Nikea/VTTools` and install with :code:`python setup.py develop`.
+#. :code:`git clone` VTTools from :code:`https://github.com/Nikea/VTTools` and install with :code:`python setup.py develop`
 
-#. Enable existing NSLS-II packages in VisTrails to have a clean start.
-    # Run :code:`conda create -n vt_bare vttools -c tacaswell` to install all dependent modules from virtual environment.
-    # Start VisTrails by running :code:`python VisTrails/vistrails/run.py`.
-    # In VisTrails main interface, go to "Preferences-->Packages" and enable "NSLS-II" packages.
+#. Enable existing NSLS-II packages in VisTrails to have a clean start
 
-#. Have a working user defined package, which includes all the functions that you want to integrate. Please make sure the docstring has all the input and output parameters in the correct format.
+    #. Create virtual environment with all dependent libraries by running ::
+
+        conda create -n vt_bare vttools -c tacaswell
+        source activate vt_bare
+
+    #. Start VisTrails by running :code:`python VisTrails/vistrails/run.py`
+
+    #. In VisTrails main interface, go to :code:`Preferences-->Packages` and enable :code:`NSLS-II` packages
+
+#. Have a working user defined package, which includes all the functions that you want to integrate. Please make sure the docstring has all the input and output parameters in the correct format
+
     # e.g. Create a Python file :code:`tomo.py` that includes a few functions (load_data, phase_retrieval, gridrec, etc.).
+
     # To check up legal parameter types, please find dictionary variable :code:`sig_map` in :code:`VTTools/vttools/wrap_lib.py`
 
 Steps
