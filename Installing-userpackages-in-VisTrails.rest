@@ -9,14 +9,14 @@ Prerequisites
 
 #. Enable existing NSLS-II packages in VisTrails to have a clean start
 
-    * Create virtual environment with all dependent libraries by running ::
+    #. Create virtual environment with all dependent libraries by running ::
 
         conda create -n vt_bare vttools -c tacaswell
         source activate vt_bare
 
-    * Start VisTrails by running :code:`python VisTrails/vistrails/run.py`
+    #. Start VisTrails by running :code:`python VisTrails/vistrails/run.py`
     
-    * In VisTrails main interface, go to :code:`Preferences-->Packages` and enable :code:`NSLS-II` packages
+    #. In VisTrails main interface, go to :code:`Preferences-->Packages` and enable :code:`NSLS-II` packages
 
 #. Have a working user defined package, which includes all the functions that you want to integrate. Please make sure the docstring has all the input and output parameters in the correct format.
 
