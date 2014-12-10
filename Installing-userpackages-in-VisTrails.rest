@@ -5,7 +5,7 @@ Prerequisites
 
 #. Have a working VisTrails installed
 
-#. :code:`git clone` VTTools from :code:`https://github.com/Nikea/VTTools` and install with :code:`python setup.py develop`.
+#. :code:`git clone` VTTools from :code:`https://github.com/Nikea/VTTools` and install VTTools with :code:`python setup.py develop`.
 
 #. Enable existing NSLS-II packages in VisTrails to have a clean start
 
@@ -40,3 +40,7 @@ Steps
         - func_name: save_data
           module_path: vttools.to_wrap.tomo
           namespace: tomography
+
+#. Reinstall VTTools as Prerequisities 2.
+
+#. Enable NSLS-II in VisTrails as Prerequisities 3.
