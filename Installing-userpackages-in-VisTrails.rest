@@ -20,9 +20,9 @@ Prerequisites
 
 #. Have a working user defined package, which includes all the functions that you want to integrate. Please make sure the docstring has all the input and output parameters in the correct format.
 
-    * e.g. Create a Python file :code:`tomo.py` that includes a few functions (load_data, phase_retrieval, gridrec, etc.).
+    * e.g. Create a Python file :code:`tomo.py` that includes a few functions (load_data, phase_retrieval, gridrec, etc.).
 
-    * To check up legal parameter types, please find dictionary variable :code:`sig_map` in :code:`VTTools/vttools/wrap_lib.py`
+    * To check up legal parameter types, please find dictionary variable :code:`sig_map` in :code:`VTTools/vttools/wrap_lib.py`
 
 Steps
 ====
