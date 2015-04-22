@@ -86,7 +86,7 @@ Debian 7.5 "Wheezy"
    #. delete or move ~/.vistrails/userpackages/ to ~/dev/my_src/userpackages/
    #. make a symbolic link between ~/dev/my_src/userpackages/ and ~/dev/my_src/VTTools/vt_config/NSLS-II
 
-      #. :code: 'ln -s ~/dev/my_src/VTTools/vt_config/NSLS-II'
+      #. :code:'ln -s ~/dev/my_src/VTTools/vt_config/NSLS-II'
 
    #. go to the ~/.vistrails/ directory
 
