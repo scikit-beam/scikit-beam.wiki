@@ -27,19 +27,11 @@ Prerequisites
 Steps
 ====
 
-#. Go to :code:`VTTools/vttools/to_wrap`, put file :code:`tomo.py` under it.
+#. Go to :code:`VTTools/vttools/to_wrap`, put file :code:`tomo.py` under it. 
 
-#. Go to :code:`VTTools/vtmods/import_lists/modules.yaml`, append your modules there. Each module will show up as a single draggable box in VisTrails.
+#. Go to :code:`VTTools/vt_config/init.py`, find function :code:`get_modules`, append your module group name to the list :code:`mod_targets`. This group will show up as a new module group under "NSLS-II". Each module in the group will show up as a single draggable box in VisTrails.
 
-    * e.g. Create a new namespace "tomography", which will show up as a new group under group "NSLS-II". Add the following code in :code:`modules.yaml`. :: 
-        
-        # TOMOGRAPHY
-        - func_name: load_data
-          module_path: vttools.to_wrap.tomo
-          namespace: tomography
-        - func_name: save_data
-          module_path: vttools.to_wrap.tomo
-          namespace: tomography
+    * e.g. In order to create a new :code:`tomo` module group, append :code:`vttools.to_wrap.tomo` to the list variable :code:`mod_targets`.
 
 #. Reinstall VTTools as Prerequisities 2.
 
